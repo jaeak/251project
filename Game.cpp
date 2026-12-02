@@ -118,7 +118,7 @@ void Game::playCard(Player& player, int index) {
     Card card = player.getHand().removeCard(index);
     pile.addCard(card);
 
-    if (card.isEight()) {                 // 8: pick a suit
+    if (card.isEight() && !player.getHand().isEmpty()) {  // 8: pick a suit, skip if it won
         pile.setSuit(ui.askSuit());
     }
 }
